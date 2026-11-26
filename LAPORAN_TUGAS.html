@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Tugas Mandiri - TheFirebaseApp</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      max-width: 820px;
+      margin: 40px auto;
+      padding: 0 24px;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    h1 { color: #312e81; border-bottom: 2px solid #4f46e5; padding-bottom: 10px; }
+    h2 { color: #4338ca; margin-top: 32px; page-break-after: avoid; }
+    .meta { background: #eef2ff; padding: 14px 18px; border-radius: 10px; margin-bottom: 24px; }
+    .meta p { margin: 4px 0; }
+    .shot {
+      display: block;
+      max-width: 300px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      margin: 14px 0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      page-break-inside: avoid;
+    }
+    .repo-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-top: 12px;
+    }
+    @media print {
+      body { margin: 16px; }
+      .shot { max-width: 260px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Laporan Tugas Mandiri — Koneksi Firebase dengan React Native (Expo)</h1>
+
+  <div class="meta">
+    <p><strong>Nama:</strong> (Isi Nama Anda)</p>
+    <p><strong>NIM:</strong> (Isi NIM Anda)</p>
+    <p><strong>Mata Kuliah:</strong> Pemrograman Mobile</p>
+  </div>
+
+  <h2>1. Halaman Login (Email/Password + Metode Tambahan)</h2>
+  <img class="shot" src="./screenshots/01-login.png" alt="Halaman Login" />
+  <p>
+    Halaman Login menggunakan Firebase Authentication dengan tiga metode autentikasi:
+    Email &amp; Password, Google Sign-In (<em>Lanjutkan dengan Google</em>), dan Anonymous Sign-In
+    (<em>Masuk sebagai Tamu</em>). Tampilan diberi styling modern menggunakan <code>StyleSheet</code>
+    dan ikon dari <code>@expo/vector-icons</code>.
+  </p>
+
+  <h2>2. Halaman Register (Pembuatan Akun Baru)</h2>
+  <img class="shot" src="./screenshots/02-register.png" alt="Halaman Register" />
+  <p>
+    Ketika pengguna memilih tab <strong>Register</strong>, mengisi Email dan Password, lalu menekan tombol
+    <strong>Buat Akun</strong>, aplikasi memanggil <code>createUserWithEmailAndPassword</code> dan
+    <code>sendEmailVerification</code> dari Firebase Authentication untuk membuat akun baru serta
+    mengirim email verifikasi.
+  </p>
+
+  <h2>3. Halaman Home setelah Login Email &amp; Password</h2>
+  <img class="shot" src="./screenshots/03-home-email.png" alt="Halaman Home Email dan Password" />
+  <p>
+    Setelah registrasi atau login berhasil, <code>onAuthStateChanged</code> di <code>App.tsx</code>
+    otomatis mengarahkan pengguna ke halaman <strong>Beranda (Home)</strong> yang menampilkan email aktif,
+    badge metode login (<strong>Email &amp; Password</strong>), tombol <strong>Lihat Detail Akun</strong>,
+    dan tombol <strong>Logout</strong>.
+  </p>
+
+  <h2>4. Halaman Detail Akun</h2>
+  <img class="shot" src="./screenshots/04-details.png" alt="Halaman Detail Akun" />
+  <p>
+    Halaman <strong>Detail Akun</strong> menampilkan informasi lengkap akun dari Firebase Authentication:
+    User ID (UID), Email, Status Verifikasi (beserta tombol kirim ulang verifikasi), Provider,
+    waktu pembuatan akun, dan waktu login terakhir.
+  </p>
+
+  <h2>5. Login dengan Metode Tambahan — Anonymous (Tamu)</h2>
+  <img class="shot" src="./screenshots/05-home-anonymous.png" alt="Halaman Home Anonymous" />
+  <p>
+    Sebagai eksplorasi metode autentikasi lain, aplikasi mendukung login tanpa email/password memakai
+    <code>signInAnonymously</code>. Pengguna diarahkan ke halaman Beranda dengan status
+    <strong>Pengguna Tamu</strong> dan badge <strong>Anonymous (Tamu)</strong>.
+  </p>
+
+  <h2>6. Link Repository GitHub</h2>
+  <div class="repo-box">
+    <strong>Link GitHub (Branch modul-5-firebase):</strong>
+    <a href="https://github.com/gusryannn/PemrogramanMobile/tree/modul-5-firebase">https://github.com/gusryannn/PemrogramanMobile/tree/modul-5-firebase</a>
+  </div>
+</body>
+</html>
